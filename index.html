@@ -29,5 +29,43 @@
         <button class="action-btn" id="incrBtn"><i class="fas fa-arrow-up"></i> INCREASE</button>
     </div>
 </div>
+<script>
+    // ----- state object -----
+    const counterState = { value: 0 };
+    const displaySpan = document.getElementById('counterDisplay');
+
+    // ----- update display and colour class -----
+    function refreshDisplay() {
+        displaySpan.textContent = counterState.value;
+        // remove previous colour classes
+        displaySpan.classList.remove('positive', 'negative', 'zero');
+        if (counterState.value > 0) {
+            displaySpan.classList.add('positive');
+        } else if (counterState.value < 0) {
+            displaySpan.classList.add('negative');
+        } else {
+            displaySpan.classList.add('zero');
+        }
+    }
+
+    // ----- event listeners for each button (no delegation) -----
+    document.getElementById('decrBtn').addEventListener('click', () => {
+        counterState.value -= 1;
+        refreshDisplay();
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+        counterState.value = 0;
+        refreshDisplay();
+    });
+
+    document.getElementById('incrBtn').addEventListener('click', () => {
+        counterState.value += 1;
+        refreshDisplay();
+    });
+
+    // initial call to set correct class (zero)
+    refreshDisplay();
+</script>
 </body>
 </html>
